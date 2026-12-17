@@ -7,11 +7,23 @@ export const ABSTAIN = 'abstain';
 // No 0/O or 1/I, so a receipt can be read aloud or typed without mistakes.
 const RECEIPT_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-/** @typedef {{ picks: Record<string, string>, status: 'draft' | 'submitted', receipt: string | null, error: string | null }} BallotState */
+/** @typedef {{ picks: Record<string, string>, status: 'draft' | 'submitted', receipt: string | null, submittedAt: Date | null, error: string | null }} BallotState */
 
 /** @returns {BallotState} */
 export function initialBallot() {
-  return { picks: {}, status: 'draft', receipt: null, error: null };
+  return { picks: {}, status: 'draft', receipt: null, submittedAt: null, error: null };
+}
+
+/**
+ * Rounds a time down to the last 5 minutes. Exact submit times could be
+ * matched against who was online, so only the rounded time is kept
+ * (same idea as cast_at_rounded in the schema).
+ * @param {Date} date
+ */
+export function roundTo5Minutes(date) {
+  const d = new Date(date);
+  d.setMinutes(d.getMinutes() - (d.getMinutes() % 5), 0, 0);
+  return d;
 }
 
 /**
@@ -49,7 +61,7 @@ export function summarize(state, positions) {
 /**
  * @param {BallotState} state
  * @param {{ type: 'pick', positionId: string, choice: string, positions: any[] }
- *   | { type: 'submit', positions: any[], random?: () => number }
+ *   | { type: 'submit', positions: any[], random?: () => number, now?: Date }
  *   | { type: 'reset' }} action
  * @returns {BallotState}
  */
@@ -67,7 +79,13 @@ export function ballotReducer(state, action) {
       // Mirrors cast_ballot: a second submit never makes a second receipt.
       if (state.status === 'submitted') return { ...state, error: 'ALREADY_VOTED' };
       if (!isComplete(state, action.positions)) return { ...state, error: 'BALLOT_INCOMPLETE' };
-      return { ...state, status: 'submitted', receipt: makeReceiptCode(action.random), error: null };
+      return {
+        ...state,
+        status: 'submitted',
+        receipt: makeReceiptCode(action.random),
+        submittedAt: roundTo5Minutes(action.now ?? new Date()),
+        error: null,
+      };
     }
     case 'reset':
       return initialBallot();

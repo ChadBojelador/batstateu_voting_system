@@ -6,6 +6,7 @@ import {
   initialBallot,
   isComplete,
   makeReceiptCode,
+  roundTo5Minutes,
   summarize,
 } from './ballot.js';
 
@@ -86,5 +87,18 @@ describe('helpers', () => {
 
   it('receipt codes are repeatable with an injected random source', () => {
     expect(makeReceiptCode(() => 0)).toBe('AAA-AAA-AAA');
+  });
+});
+
+describe('submit time', () => {
+  it('keeps only the time rounded down to 5 minutes', () => {
+    const now = new Date(2026, 11, 17, 9, 54, 37, 120);
+    const s = ballotReducer(fillAll(), { type: 'submit', positions, now });
+    expect(s.submittedAt).toEqual(new Date(2026, 11, 17, 9, 50, 0, 0));
+  });
+
+  it('leaves times already on a 5-minute mark alone', () => {
+    const t = new Date(2026, 11, 17, 10, 5, 0, 0);
+    expect(roundTo5Minutes(t)).toEqual(t);
   });
 });
