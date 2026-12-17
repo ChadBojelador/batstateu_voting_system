@@ -66,6 +66,7 @@ Roles are stored as `user_roles(user_id, role, scope_type, scope_id)`. One user 
 | [scale-and-security.md](scale-and-security.md) | 30,000-user load plan, load-test targets, security checklist |
 | [dashboards.md](dashboards.md) | What each role sees |
 | [roadmap.md](roadmap.md) | Build phases, verification plan, open decisions |
+| [tasks.md](tasks.md) | Build board: claimable tasks for parallel worktrees, file ownership rules, blocking decisions |
 | [development.md](development.md) | Local setup, environment variables, seed data, scripts, code style, CI, definition of done |
 | [data-retention.md](data-retention.md) | Retention schedule, data subject requests, backups, breach response (RA 10173) |
 
