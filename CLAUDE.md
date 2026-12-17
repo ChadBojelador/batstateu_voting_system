@@ -4,7 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-**Planning stage. There is no application code, no package.json and no build, lint or test tooling yet.** The repo is design documentation for a campus org platform at BatStateU Alangilan (student org and council elections, candidacy, org management, events, letter tracking) for about 30,000 students. When code is added, update this file with the real commands.
+**Planning stage.** The only code is a standalone UI prototype of the student voting flow in `prototype/` (fake data, no API or database). The real app (`client/`, `server/`, root `package.json`) does not exist yet. The repo is design documentation for a campus org platform at BatStateU Alangilan (student org and council elections, candidacy, org management, events, letter tracking) for about 30,000 students. When code is added, update this file with the real commands.
+
+## Prototype commands
+
+Run from `prototype/` (Node 22): `npm install`, `npm run dev`, `npm run build`, `npm test` (Vitest, ballot rules), `npm run lint` (ESLint + Prettier check), `npm run test:e2e` after a build (Playwright walkthrough; `SCREENSHOTS=1` refreshes `docs/prototype/screenshots/`). Guide: `prototype/README.md`; screens: `docs/prototype/README.md`. The database (Supabase), API and hosting are postponed.
 
 ## Documentation layout and sync rule
 
