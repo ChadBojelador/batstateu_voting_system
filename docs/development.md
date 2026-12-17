@@ -1,7 +1,9 @@
 # Development Guide
 [← Overview](README.md) · Related: [architecture.md](architecture.md) · [specs/](specs/database-schema.md)
 
-> **Status: proposed.** No code exists yet. The first commits that add code should make this file true, then update the commands in [CLAUDE.md](../CLAUDE.md).
+> **Status: proposed.** No app code exists yet; only the standalone voting UI prototype in `prototype/` (see below). The first commits that add code should make this file true, then update the commands in [CLAUDE.md](../CLAUDE.md).
+>
+> **Postponed:** setting up the database (local Supabase stack, migrations, seed) and hosting waits for decisions D1 and D3 in [tasks.md](tasks.md#before-anything-blocking-decisions). The steps below describe the planned setup.
 
 ---
 
@@ -17,9 +19,16 @@ supabase/
   seed.sql              local and staging seed data
   tests/                pgTAP tests for RPCs
 docs/
+prototype/              standalone voting UI prototype (fake data, own package.json)
 .github/workflows/      CI
 ```
 One root `package.json` with npm workspaces (`client`, `server`).
+
+### Voting UI prototype
+`prototype/` is a separate Vite app with its own `package.json`, outside the planned npm workspaces, so it doesn't collide with task T00. It uses fake data only. See [prototype/README.md](../prototype/README.md) for commands and [docs/prototype](prototype/README.md) for screenshots.
+```bash
+cd prototype && npm install && npm run dev   # http://localhost:5173, email code 482913
+```
 
 ## Prerequisites
 - Node.js 22 LTS and npm

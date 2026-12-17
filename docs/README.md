@@ -69,6 +69,7 @@ Roles are stored as `user_roles(user_id, role, scope_type, scope_id)`. One user 
 | [tasks.md](tasks.md) | Build board: claimable tasks for parallel worktrees, file ownership rules, blocking decisions |
 | [development.md](development.md) | Local setup, environment variables, seed data, scripts, code style, CI, definition of done |
 | [data-retention.md](data-retention.md) | Retention schedule, data subject requests, backups, breach response (RA 10173) |
+| [prototype/README.md](prototype/README.md) | Voting UI prototype (fake data): screenshots of the 10 student voting screens, how to run it |
 
 ## Specs (for building)
 | Doc | Contents |

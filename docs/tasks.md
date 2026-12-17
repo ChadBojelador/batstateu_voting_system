@@ -14,7 +14,9 @@ These need an answer from Chad and the team. Tasks that depend on one say so in 
 |---|---|---|---|
 | **D1** | **Confirm the stack**: React + Vite SPA, Express API, Supabase (Postgres, Auth, Storage, Realtime), pg-boss worker. All are still "Proposed" in [architecture.md](architecture.md#architecture-decisions). | The scaffold, the migrations and every module are written against it. Changing it later means redoing T00 and T01. | T00, T01, and so everything else |
 | **D2** | **Campus scope**: BatStateU Alangilan only (what the docs say now), or all four LAMB campuses (Lobo, Alangilan as host, Malvar/JPLPC, Balayan). | Multi-campus adds a campus to departments, orgs, elections and `user_roles` (today `scope_type = 'campus'` has `scope_id = null`, which only works for one campus). It is cheap in the first migration and expensive later. | T01, T05 (fixtures), T07, T10 |
-| D3 | Hosting: cloud or university servers ([roadmap #4](roadmap.md#open-decisions)) | Does **not** block Phase 1: everything runs on the local Supabase stack. Needed before staging and the load test. | none in this board |
+| D3 | Hosting: cloud or university servers ([roadmap #4](roadmap.md#open-decisions)). **Postponed.** | Does **not** block Phase 1: everything runs on the local Supabase stack. Needed before staging and the load test. | none in this board |
+
+> **Postponed (Dec 2026):** the database (Supabase) and hosting are on hold while the student voting UI is agreed on. The clickable [prototype](prototype/README.md) lives in `prototype/` and touches none of the files these tasks own.
 
 Not blocking Phase 1: the Student API contract (built against the fake, [roadmap #1](roadmap.md#open-decisions)), org extras like a fees ledger ([#5](roadmap.md#open-decisions)), retention periods ([#8](roadmap.md#open-decisions)).
 

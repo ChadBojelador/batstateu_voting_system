@@ -1,0 +1,41 @@
+/* Design tokens for the voting prototype (v3 "red", approved Dec 2026).
+   Strong BatStateU red, warm neutrals, no gradients. */
+:root {
+  /* brand red */
+  --red-500: #c41422; /* hold-to-submit fill */
+  --red-600: #b0101c; /* primary buttons, selection */
+  --red-700: #a30f1b; /* links, hero banner */
+  --red-800: #8e0b16; /* sign-in header, pressed */
+  --red-900: #7a0912; /* receipt background */
+  --red-50: #f6eced; /* tinted chips, secondary buttons */
+  --red-25: #fbeaeb;
+
+  /* neutrals */
+  --ink: #1a1214;
+  --ink-2: #3b3133;
+  --ink-3: #5c4f51;
+  --muted: #6b5e60; /* lowest text grey that passes 4.5:1 on white */
+  --line: #ece4e5;
+  --line-2: #f1eaeb;
+  --track: #f1e7e8;
+  --field: #faf8f8;
+  --soft: #f3efef;
+  --bg: #f5f2f2;
+  --white: #ffffff;
+
+  /* type */
+  --font: 'Inter', -apple-system, 'SF Pro Text', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* shape (iOS-like) */
+  --r-sm: 14px;
+  --r-md: 18px;
+  --r-lg: 22px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  /* glass */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-blur: blur(24px) saturate(180%);
+  --shadow-float: 0 8px 30px rgba(60, 10, 15, 0.14);
+}
