@@ -2,6 +2,8 @@
 **BatStateU Alangilan: student org elections, candidacy, org management, events and letter tracking**
 
 > Diagrams are written in Mermaid, which renders on GitHub, in VS Code with a Mermaid extension, and on mermaid.live.
+>
+> This is the combined plan. The split docs in `docs/systems/` are the source of truth, and the build specs (schema, API, permissions, error codes, Student API interface) live only in `docs/specs/`, with setup in `docs/development.md` and privacy in `docs/data-retention.md`.
 
 ---
 
@@ -95,15 +97,15 @@ sequenceDiagram
   - Every eligibility decision stores the snapshot it used
 - **OTP service**:
   - 6-digit code, stored only as a hash, expires in 5 minutes, maximum 5 attempts, 3 sends per 15 minutes
-  - Required before voting and before COC submission
+  - Required before voting (a verified code opens a 20-minute voting session) and before COC submission
   - Required at every sign-in for OSA, COMELEC and signatory roles
-- **Step-up auth**: voting, approving and certifying require a sign-in within the last 15 minutes
+- **Step-up auth**: voting, approving and certifying require a sign-in within the last 15 minutes (`requireRecentAuth`, separate from the OTP check `requireRecentOtp`)
 - First sign-in shows the privacy notice and records consent (RA 10173)
 
 #### Data
 | Table | Key columns |
 |---|---|
-| `users` | id, auth_user_id, email, sr_code, verified, consent_at |
+| `users` | id, auth_user_id, email, sr_code, verified, consent_at, qr_secret |
 | `student_snapshots` | sr_code, department_id, program_id, year_level, enrollment_status, fetched_at, raw_json |
 | `user_roles` | user_id, role, scope_type (org / office / election / campus), scope_id, starts_at, ends_at |
 | `otp_codes` | user_id, purpose, code_hash, expires_at, attempts, used_at |
@@ -115,7 +117,8 @@ sequenceDiagram
 | Domain-only sign-in | Auth provider setting + server check |
 | Unverified users cannot act | `requireVerified` middleware |
 | Scoped roles | `requireRole` middleware + RLS as second layer |
-| 2FA for admins | Login flow + `requireRecentOtp` |
+| 2FA for admins | Login flow + `requireRecentOtp('admin_login')` |
+| Recent sign-in for sensitive actions | `requireRecentAuth(15m)` |
 | Conflict of interest | Checked in the services that need it (see Systems 4 and 5) |
 
 ---
@@ -455,11 +458,15 @@ sequenceDiagram
     A->>Q: enqueue OTP email
     Q-->>S: email with code
     S->>W: enter code
+    W->>A: POST /elections/:id/voting-session {otp}
+    A->>DB: verify OTP, mark used, create voting_sessions row (20 min)
+    A-->>W: voting session token
     W->>A: GET /elections/:id/ballot (cached payload)
     S->>W: choose, review, submit
-    W->>A: POST /elections/:id/ballots {choices, otp, idempotency_key}
+    W->>W: generate receipt_nonce (kept until the receipt is shown)
+    W->>A: POST /elections/:id/ballots {choices, session_token, receipt_nonce}
     A->>DB: rpc cast_ballot(...)
-    Note over DB: ONE transaction:<br/>1. verify OTP, slot window, election status<br/>2. INSERT voter_participation (unique election_id+user_id)<br/>3. validate seat limits per position<br/>4. INSERT ballots + ballot_choices (no user_id)<br/>5. increment turnout counters
+    Note over DB: ONE transaction:<br/>1. verify voting session, slot window, election status<br/>2. INSERT voter_participation (unique election_id+user_id)<br/>3. validate seat limits per position<br/>4. INSERT ballots (receipt_code = hash(receipt_nonce)) + ballot_choices (no user_id)<br/>5. increment one random turnout counter shard
     DB-->>A: receipt_code
     A-->>W: receipt code
     Note over S: Later: /verify/ballot/:receipt shows "counted" (never the choices)
@@ -489,7 +496,9 @@ erDiagram
     }
 ```
 - There is **no column or foreign key** linking `voter_participation` to `ballots`.
-- `cast_at` is rounded (for example, to 10 minutes) and ballots get random UUIDs, so voters can't be linked to ballots by insert order or timestamps.
+- `cast_at` is rounded (for example, to 10 minutes) and ballots get random UUIDs, so voters can't be linked to ballots by ID or timestamp.
+- `receipt_code` is a hash of a nonce only the voter's browser holds. A retry with the same nonce returns the same receipt; a different nonce gets `ALREADY_VOTED` with no receipt. Receipts are never emailed.
+- Insert order (physical row order, WAL, statement logs) is a known leak; it is mitigated by sorting exports by receipt, turning off statement logging for the voting role, and never logging ballot data.
 
 #### Results and certification
 - The tally RPC refuses to run until the election is **Closed**. While voting is open, only turnout counters are visible.
@@ -504,9 +513,10 @@ erDiagram
 | `positions` | election_id, name, seats, order, is_yes_no (computed at lock) |
 | `voting_slots` | election_id, department_id (null = catch-up), opens_at, closes_at |
 | `election_voters` | election_id, user_id, department_id. PK (election_id, user_id). |
-| `voter_participation` | election_id, user_id, voted_at. **Unique (election_id, user_id).** |
+| `voting_sessions` | id, election_id, user_id, token_hash, expires_at, used_at |
+| `voter_participation` | election_id, user_id, voted_at. **Unique (election_id, user_id).** No idempotency key. |
 | `ballots`, `ballot_choices` | see the secrecy model |
-| `turnout_counters` | election_id, department_id, program_id, count |
+| `turnout_counters` | election_id, department_id, program_id, shard (0–15), count |
 | `election_certifications` | election_id, certifier_id, role, at |
 | `election_results` | election_id, snapshot_json, sha256, published_at |
 | `election_admin_actions` | Every setup change, voter addition, void, with reason (append-only) |
@@ -516,13 +526,13 @@ erDiagram
 |---|---|
 | One vote per student | Unique constraint + `cast_ballot` transaction |
 | Voting only in own slot or catch-up | `cast_ballot` checks `voting_slots` against `election_voters.department_id` |
-| OTP before ballot | `cast_ballot` verifies the OTP hash in the same transaction |
+| OTP before ballot | A verified OTP opens a 20-minute voting session; `cast_ballot` checks and uses it in the same transaction |
 | Seat limits, abstaining allowed | `cast_ballot` validation |
 | No tallies while open | Tally RPC checks status |
 | Campaign freeze | Candidate and party list updates rejected after Locked |
 | No deletes | No delete grants; void with reason |
 | Setup changes after filing need OSA | `election_admin_actions` + approval flag |
-| Idempotent retries | `idempotency_key` stored with the participation row; a repeat returns the same receipt |
+| Idempotent retries | Same receipt nonce returns the same receipt; nothing on the server links the voter to it |
 
 ---
 
@@ -531,13 +541,17 @@ erDiagram
 - **Audit log**: `audit_log(actor_id, action, entity, entity_id, before, after, reason, at)`, insert-only and kept per school year.
 - **Files**: Supabase Storage private buckets (`letters`, `coc-documents`, `event-reports`, `photos`), signed URLs only, type and size limits.
 - **Jobs** (pg-boss worker):
-  - OTP emails
-  - Opening and closing voting slots
+  - OTP emails, notification emails
+  - Opening and closing voting slots (Locked → Voting → Closed)
   - Overdue and escalation checks (hourly)
   - Student API sync (nightly)
   - PDF stamping
   - Event survey dispatch
   - Report deadline checks
+  - Event start and end (Approved → Ongoing → AwaitingReport)
+  - COC compliance deadline (ForCompliance → Disqualified)
+  - Accreditation expiry at term end, officer role end
+  - OTP and voting session cleanup, data retention
 - **Academic terms and calendar**: `academic_terms` and `academic_calendar` (holidays), used for accreditation and working-day deadlines.
 
 ---
@@ -600,7 +614,7 @@ flowchart TB
 ```
 server/src/
   config/            env, supabase clients
-  middleware/        authenticate, requireVerified, requireRole, requireRecentOtp, rateLimit, errorHandler
+  middleware/        authenticate, requireVerified, requireRole, requireRecentAuth, requireRecentOtp, rateLimit, errorHandler
   lib/               errors, rules engine, working-days, pdf stamping, hashing
   modules/
     auth/            login, me, otp
@@ -615,7 +629,7 @@ server/src/
   jobs/              worker entry + job handlers
 supabase/migrations/ tables, constraints, RPCs (cast_ballot, submit_coc, act_on_letter, tally_election)
 ```
-Each module has routes → controller → service (with the same validator pattern as mesa-ai). Critical rules run in **Postgres RPCs**. JS mirrors them in `lib/` for unit tests.
+Each module has routes → controller → service, plus an optional validators file. Critical rules run in **Postgres RPCs**. JS mirrors them in `lib/` for unit tests.
 
 ### 4.3 Architecture decisions
 | Decision | Choice | Status |
@@ -636,7 +650,8 @@ Each module has routes → controller → service (with the same validator patte
 | Outside API slow or down on election day | All eligibility is resolved before Locked; voting reads only `election_voters` |
 | Ballot page load | Ballot payload built once at lock, cached in memory and at the CDN |
 | Write contention | `cast_ballot` makes one short transaction; the unique index prevents doubles with no table locks |
-| Retries and double submit | Idempotency key returns the same receipt |
+| Retries and double submit | Same receipt nonce returns the same receipt |
+| Hot turnout counter row | 16 shard rows per department and program |
 | Turnout queries | Counter rows updated in the transaction and pushed over Realtime, so there is no `COUNT(*)` |
 | Too many DB connections | Supavisor pooling; stateless API instances |
 | OTP email burst | Queued sending, per-user limits, slots keep the rate within provider limits; SPF and DKIM set up |

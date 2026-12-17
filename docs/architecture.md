@@ -45,7 +45,7 @@ flowchart TB
 ## Request path and layers
 ```mermaid
 flowchart LR
-    R[HTTP request] --> MW[Middleware<br/>authenticate → requireVerified →<br/>requireRole → requireRecentOtp → rateLimit]
+    R[HTTP request] --> MW[Middleware<br/>authenticate → requireVerified →<br/>requireRole → requireRecentAuth →<br/>requireRecentOtp → rateLimit]
     MW --> CT[Controller<br/>parse + validate input]
     CT --> SV[Service<br/>business logic]
     SV --> RPC[Postgres RPC<br/>critical rules + transaction]
@@ -58,7 +58,7 @@ flowchart LR
 ```
 server/src/
   config/            env, supabase clients
-  middleware/        authenticate, requireVerified, requireRole, requireRecentOtp, rateLimit, errorHandler
+  middleware/        authenticate, requireVerified, requireRole, requireRecentAuth, requireRecentOtp, rateLimit, errorHandler
   lib/               errors, rules engine, working-days, pdf stamping, hashing
   modules/
     auth/            login, me, otp
@@ -76,13 +76,14 @@ client/src/
   shared/            api client, auth context, ui components
 supabase/migrations/ tables, constraints, RPCs
 ```
-- Each module has `*.routes.js` → `*.controller.js` → `*.service.js`, plus an optional `*.validators.js`. This is the same pattern as mesa-ai.
+- Each module has `*.routes.js` → `*.controller.js` → `*.service.js`, plus an optional `*.validators.js`. Routes declare the middleware; controllers parse and validate input and never touch the database; services hold the business logic and never touch `req`/`res`.
+- Middleware is applied per route, not globally. `requireRecentAuth(15m)` checks when the user signed in; `requireRecentOtp(purpose)` checks that an OTP for that purpose was verified. Voting uses a voting session instead (see [Casting a vote](systems/6-elections-voting/casting-a-vote.md)).
 - Critical rules live in **Postgres RPCs**. Pure JS copies of them in `lib/` are used for unit tests.
 
 ## Critical RPCs (database functions)
 | RPC | System | What it guarantees |
 |---|---|---|
-| `cast_ballot` | 6 | Valid OTP and slot, exactly one vote per student, seat limits, secrecy, turnout counter, all in one transaction |
+| `cast_ballot` | 6 | Valid voting session and slot, exactly one vote per student, seat limits, secrecy, receipt from the client nonce, sharded turnout counter, all in one transaction |
 | `tally_election` | 6 | Runs only when the election is Closed |
 | `certify_election` | 6 | Two distinct COMELEC members, plus an OSA countersign for campus-wide elections |
 | `submit_coc` | 5 | Filing window open, all automatic rules pass, one position per election |
@@ -104,7 +105,12 @@ All RPCs are `SECURITY DEFINER`, revoked from `PUBLIC, anon, authenticated` and 
 | Rule enforcement | Database constraints + RPCs are the source of truth | Decided |
 | Client data access | Only through the API; RLS on as a second layer of defense | Decided |
 | Student data | Student API is the source of truth, cached locally | Decided |
-| Ballot secrecy | Schema separation (see [System 6](systems/6-elections-voting.md#how-ballots-stay-secret)) | Decided |
+| Ballot secrecy | Schema separation (see [System 6](systems/6-elections-voting/ballot-secrecy.md)) | Decided |
+| Vote OTP lifetime | A verified OTP opens a 20-minute voting session, so slow voters aren't rejected | Proposed |
+| Ballot receipt | Hash of a nonce held only by the browser; nothing on the server links voter to receipt | Proposed |
+| Turnout counters | 16 shard rows per department and program, summed on read | Proposed |
+| Attendance QR | HMAC of a per-user secret over 30-second windows; works offline | Proposed |
+| Student API access | Internal `StudentDirectory` interface with a fake adapter until the contract is set (see [student-api-interface.md](specs/student-api-interface.md)) | Proposed |
 
 ## Full data model by system
 | System | Tables |
@@ -114,7 +120,7 @@ All RPCs are `SECURITY DEFINER`, revoked from `PUBLIC, anon, authenticated` and 
 | 3. Events | `events`, `event_attendance`, `event_reports`, `event_surveys`, `event_survey_responses` |
 | 4. Letters | `letter_types`, `routing_templates`, `routing_conditions`, `offices`, `office_signatories`, `letters`, `letter_versions`, `letter_route_steps`, `letter_actions`, `org_letter_log` |
 | 5. Candidacy | `filing_periods`, `position_requirements`, `required_documents`, `coc_applications`, `coc_documents`, `coc_rule_results`, `coc_reviews`, `party_lists`, `party_list_members`, `protests`, `appeals`, `candidates`, `sanctions` |
-| 6. Elections | `elections`, `positions`, `voting_slots`, `election_voters`, `voter_participation`, `ballots`, `ballot_choices`, `turnout_counters`, `election_certifications`, `election_results`, `election_admin_actions` |
-| Shared | `notifications`, `audit_log`, `academic_terms`, `academic_calendar` |
+| 6. Elections | `elections`, `positions`, `voting_slots`, `election_voters`, `voting_sessions`, `voter_participation`, `ballots`, `ballot_choices`, `turnout_counters`, `election_certifications`, `election_results`, `election_admin_actions` |
+| Shared | `notifications`, `notification_preferences`, `audit_log`, `files`, `academic_terms`, `academic_calendar` |
 
-Each system doc lists the key columns of its tables.
+Each system README lists the key columns of its tables. Types, keys and constraints are in [database-schema.md](specs/database-schema.md).

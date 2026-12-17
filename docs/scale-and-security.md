@@ -32,8 +32,10 @@ flowchart LR
 | The Student API is slow or down on election day | All eligibility is resolved before Locked; voting reads only `election_voters` |
 | Ballot page load | The ballot payload is built once at lock and cached in memory and at the CDN |
 | Write contention | `cast_ballot` is one short transaction; a unique index prevents double votes without locking the table |
-| Retries and double submits | The idempotency key returns the same receipt |
+| Retries and double submits | A retry with the same receipt nonce returns the same receipt; the unique participation row blocks a second ballot |
 | Turnout queries | Counter rows are updated in the transaction and pushed over Realtime, so there is no `COUNT(*)` |
+| One hot counter row per department during its slot | Each vote increments one of 16 random shard rows; turnout is the sum |
+| Slow voters losing their OTP | The OTP opens a 20-minute voting session |
 | Too many database connections | Supavisor pooling and stateless API instances |
 | Burst of OTP emails | Queued sending, per-user limits, and slots that keep the rate within provider limits; SPF and DKIM set up so codes aren't spam-filtered |
 | Abuse or bots | Rate limits per user and IP on login, OTP and cast |
@@ -72,11 +74,14 @@ Tool: k6 or Artillery, run against a staging copy before the first real election
 - [ ] Secret keys only on the server; the client never talks to the database directly
 - [ ] Private storage buckets with signed URLs; COG access is logged
 - [ ] Privacy notice and consent (RA 10173); collect only the data needed
+- [ ] Retention schedule applied (see [data-retention.md](data-retention.md))
 
 **Integrity**
 - [ ] Append-only logs: `letter_actions`, `coc_reviews`, `election_admin_actions`, `audit_log`
 - [ ] No delete grants on election, ballot or candidacy tables; records are voided with a reason
-- [ ] Ballot secrecy built into the schema, with rounded timestamps
+- [ ] Ballot secrecy built into the schema, with rounded timestamps; receipts derived from a client-held nonce
+- [ ] No logging of choices, nonces, receipts, OTPs or session tokens; statement logging off for the voting role
+- [ ] Insert-order leaks handled (see [Ballot secrecy](systems/6-elections-voting/ballot-secrecy.md#known-limits-and-mitigations))
 - [ ] Conflict-of-interest checks inside the RPCs
 - [ ] `SECURITY DEFINER` RPCs revoked from `PUBLIC, anon, authenticated`
 

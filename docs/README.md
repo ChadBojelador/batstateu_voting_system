@@ -21,13 +21,13 @@ The platform is **one application, built as a modular monolith**: one server spl
 
 | # | System | Responsibility | Primary users | Doc |
 |---|---|---|---|---|
-| 1 | **Identity and Access** | Sign-in, Student API directory, roles and scopes, OTP, sessions | Everyone | [1-identity-access.md](systems/1-identity-access.md) |
-| 2 | **Organizations** | Accreditation, org affiliation, officers (with history), members, announcements | Officers, OSA | [2-organizations.md](systems/2-organizations.md) |
-| 3 | **Events** | Event types, proposals, QR attendance, post-event reports, compliance blocks | Officers, students | [3-events.md](systems/3-events.md) |
-| 4 | **Letter Tracking** | Routing templates and conditions, approvals, versions, deadlines, approval stamp | Officers, signatories, OSA | [4-letter-tracking.md](systems/4-letter-tracking.md) |
-| 5 | **Candidacy (COC)** | Filing, eligibility rule engine, applications, party lists, review, protests, appeals | Students, COMELEC, OSA | [5-candidacy.md](systems/5-candidacy.md) |
-| 6 | **Elections and Voting** | Setup, voter list, department slots, OTP ballot, tally, certification, receipts | Students, COMELEC, OSA | [6-elections-voting.md](systems/6-elections-voting.md) |
-| — | **Shared platform** | Notifications, audit log, files, job queue, academic calendar | All | [shared-platform.md](systems/shared-platform.md) |
+| 1 | **Identity and Access** | Sign-in, Student API directory, roles and scopes, OTP, sessions | Everyone | [1-identity-access/](systems/1-identity-access/README.md) |
+| 2 | **Organizations** | Accreditation, org affiliation, officers (with history), members, announcements | Officers, OSA | [2-organizations/](systems/2-organizations/README.md) |
+| 3 | **Events** | Event types, proposals, QR attendance, post-event reports, compliance blocks | Officers, students | [3-events/](systems/3-events/README.md) |
+| 4 | **Letter Tracking** | Routing templates and conditions, approvals, versions, deadlines, approval stamp | Officers, signatories, OSA | [4-letter-tracking/](systems/4-letter-tracking/README.md) |
+| 5 | **Candidacy (COC)** | Filing, eligibility rule engine, applications, party lists, review, protests, appeals | Students, COMELEC, OSA | [5-candidacy/](systems/5-candidacy/README.md) |
+| 6 | **Elections and Voting** | Setup, voter list, department slots, OTP ballot, tally, certification, receipts | Students, COMELEC, OSA | [6-elections-voting/](systems/6-elections-voting/README.md) |
+| — | **Shared platform** | Notifications, audit log, files, job queue, academic calendar | All | [shared-platform/](systems/shared-platform/README.md) |
 
 ## How the systems depend on each other
 ```mermaid
@@ -66,7 +66,20 @@ Roles are stored as `user_roles(user_id, role, scope_type, scope_id)`. One user 
 | [scale-and-security.md](scale-and-security.md) | 30,000-user load plan, load-test targets, security checklist |
 | [dashboards.md](dashboards.md) | What each role sees |
 | [roadmap.md](roadmap.md) | Build phases, verification plan, open decisions |
+| [development.md](development.md) | Local setup, environment variables, seed data, scripts, code style, CI, definition of done |
+| [data-retention.md](data-retention.md) | Retention schedule, data subject requests, backups, breach response (RA 10173) |
+
+## Specs (for building)
+| Doc | Contents |
+|---|---|
+| [specs/database-schema.md](specs/database-schema.md) | Enums, tables with types, keys and constraints; migration order |
+| [specs/api.md](specs/api.md) | Every endpoint: method, path, who can call it, request and response |
+| [specs/permissions.md](specs/permissions.md) | Roles, scopes, gates, and the role × action matrix |
+| [specs/error-codes.md](specs/error-codes.md) | Error response shape and every error code |
+| [specs/student-api-interface.md](specs/student-api-interface.md) | Internal Student API interface, caching, failure behavior, fake adapter |
+
+Each feature file in `systems/` ends with **Acceptance criteria**; each one should map to a test.
 
 ## How to keep these docs in sync
 - The **split files are the source of truth** from now on.
-- [PLAN-FULL.md](PLAN-FULL.md) is the original combined plan. When a decision changes, update the system file first, then copy the change into PLAN-FULL.md.
+- [PLAN-FULL.md](PLAN-FULL.md) is the original combined plan. When a decision changes, update the system folder first (the feature file, plus the system README if a table or guardrail changes), then copy the change into PLAN-FULL.md.
