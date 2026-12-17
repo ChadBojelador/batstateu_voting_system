@@ -101,13 +101,13 @@ export default function Verify() {
           </button>
           <div className="keys">
             {KEYS.map(([n, sub]) => (
-              <button key={n} type="button" className="key" onClick={() => type(n)}>
+              <button key={n} type="button" className="key" aria-label={n} onClick={() => type(n)}>
                 <span>{n}</span>
                 <small>{sub}</small>
               </button>
             ))}
             <span />
-            <button type="button" className="key" onClick={() => type('0')}>
+            <button type="button" className="key" aria-label="0" onClick={() => type('0')}>
               <span>0</span>
             </button>
             <button type="button" className="key key--plain" onClick={erase} aria-label="Delete">
