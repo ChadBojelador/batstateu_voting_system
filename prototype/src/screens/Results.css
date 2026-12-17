@@ -1,0 +1,153 @@
+.results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 8px 20px 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.results > * {
+  flex-shrink: 0;
+}
+.results__title {
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #e9e2e3;
+  border-radius: 14px;
+  padding: 3px;
+}
+.segmented button {
+  height: 38px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+.segmented .on {
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(26, 18, 20, 0.15);
+}
+.rcard {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rcard h2 {
+  font-size: 17px;
+}
+.rcard__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.rcard__head small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.rrow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rrow__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.rrow__top .strong {
+  font-weight: 700;
+}
+.rrow__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.winner {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: var(--red-600);
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+.rbar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--track);
+  overflow: hidden;
+}
+.rbar span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--red-600);
+}
+.rbar .rbar--muted {
+  background: #8a7c7e;
+}
+.rlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rlist li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.rlist li + li {
+  border-top: 1px solid var(--line-2);
+}
+.rlist div {
+  flex: 1;
+}
+.rlist small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.rlist b {
+  font-size: 15px;
+}
+.rlist .mono {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.turnout {
+  background: var(--red-700);
+  color: var(--white);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.turnout p {
+  font-size: 14px;
+  line-height: 20px;
+}
+.turnout > p {
+  text-align: right;
+}
+.turnout b {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 800;
+}
