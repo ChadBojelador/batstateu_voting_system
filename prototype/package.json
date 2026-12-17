@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:e2e": "node e2e/flow.mjs"
   },
   "dependencies": {
     "qrcode": "^1.5.4",
@@ -25,6 +26,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^15.15.0",
+    "playwright": "^1.63.0",
     "prettier": "^3.10.3",
     "vite": "^6.4.6",
     "vitest": "^3.2.7"
