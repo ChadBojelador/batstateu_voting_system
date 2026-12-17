@@ -1,0 +1,28 @@
+.hold {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 58px;
+  border: 0;
+  border-radius: 29px;
+  background: var(--red-800);
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.hold__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--red-500);
+  transform-origin: left center;
+}
+.hold__label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
