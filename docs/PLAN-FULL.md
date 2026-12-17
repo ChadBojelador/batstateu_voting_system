@@ -636,9 +636,10 @@ Each module has routes → controller → service, plus an optional validators f
 |---|---|---|
 | App shape | React + Vite SPA + Express API | Proposed |
 | Server organization | Modular monolith; `voting` can be split out later | Proposed |
-| Data platform | Supabase (Postgres, Auth, Storage, Realtime) | Proposed |
+| Data platform | Supabase (Postgres, Auth, Storage, Realtime) | Proposed, **postponed** |
 | Background jobs | pg-boss worker (Postgres-backed queue) | Proposed |
 | Cache | In-process cache for the ballot payload and rate limits; Redis only if load tests need it | Proposed |
+| Hosting | Cloud-managed or university servers | **Open, postponed** |
 | Rule enforcement | Database constraints + RPCs as the source of truth | Decided |
 | Client data access | Only through the API; RLS on as defense in depth | Decided |
 | Student data | Student API is the source of truth, with a local cache | Decided |
@@ -698,7 +699,7 @@ Each module has routes → controller → service, plus an optional validators f
 1. Student API contract: endpoints, fields (including expected graduation), authentication, rate limits
 2. Base routes for each letter type and org level; the budget threshold ₱X; the definition of off-campus
 3. Default rules for each position (minimum year level and others)
-4. Confirm the proposed architecture (4.3) and the hosting choice (cloud or university servers)
+4. Confirm the proposed architecture (4.3) and the hosting choice (cloud or university servers). **Postponed** until the voting UI prototype is agreed
 5. Org extras: fees ledger, accomplishment reports
 6. Whether events with fees need a liquidation report
 7. Deadlines: N days for protests and for post-event reports
