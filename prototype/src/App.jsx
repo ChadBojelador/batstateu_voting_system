@@ -31,13 +31,44 @@ export default function App() {
         <Routes>
           <Route path="/" element={<SignIn />} />
           <Route path="/home" element={<Home />} />
-          <Route path="/verify" element={<VotingOnly><Verify /></VotingOnly>} />
-          <Route path="/ballot/:step" element={<VotingOnly><VerifiedOnly><Ballot /></VerifiedOnly></VotingOnly>} />
+          <Route
+            path="/verify"
+            element={
+              <VotingOnly>
+                <Verify />
+              </VotingOnly>
+            }
+          />
+          <Route
+            path="/ballot/:step"
+            element={
+              <VotingOnly>
+                <VerifiedOnly>
+                  <Ballot />
+                </VerifiedOnly>
+              </VotingOnly>
+            }
+          />
           <Route
             path="/ballot/:step/candidate/:candidateId"
-            element={<VotingOnly><VerifiedOnly><Platform /></VerifiedOnly></VotingOnly>}
+            element={
+              <VotingOnly>
+                <VerifiedOnly>
+                  <Platform />
+                </VerifiedOnly>
+              </VotingOnly>
+            }
           />
-          <Route path="/review" element={<VotingOnly><VerifiedOnly><Review /></VerifiedOnly></VotingOnly>} />
+          <Route
+            path="/review"
+            element={
+              <VotingOnly>
+                <VerifiedOnly>
+                  <Review />
+                </VerifiedOnly>
+              </VotingOnly>
+            }
+          />
           <Route path="/receipt" element={<Receipt />} />
           <Route path="/voted" element={<Voted />} />
           <Route path="/not-open" element={<NotOpen />} />

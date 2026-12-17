@@ -15,7 +15,9 @@ export default function NotOpen() {
     <PhoneFrame time="5:42">
       <div className="notopen">
         <div className="topbar">
-          <Link to="/home" className="icon-btn" aria-label="Back to home"><Icon name="back" size={22} stroke={2.2} /></Link>
+          <Link to="/home" className="icon-btn" aria-label="Back to home">
+            <Icon name="back" size={22} stroke={2.2} />
+          </Link>
         </div>
         <div className="notopen__body">
           <div>
@@ -26,9 +28,18 @@ export default function NotOpen() {
           <section className="countdown" aria-label="Your slot opens in 2 hours 17 minutes">
             <p>Your slot opens in</p>
             <div className="countdown__grid" aria-hidden="true">
-              <div><b className="mono">02</b><small>hours</small></div>
-              <div><b className="mono">17</b><small>min</small></div>
-              <div><b className="mono">36</b><small>sec</small></div>
+              <div>
+                <b className="mono">02</b>
+                <small>hours</small>
+              </div>
+              <div>
+                <b className="mono">17</b>
+                <small>min</small>
+              </div>
+              <div>
+                <b className="mono">36</b>
+                <small>sec</small>
+              </div>
             </div>
           </section>
 
@@ -36,8 +47,14 @@ export default function NotOpen() {
             <h2 id="tl-title">Voting days by college</h2>
             <ol>
               {schedule.map((d) => (
-                <li key={d.college} className={`tl tl--${d.state}`} aria-current={d.state === 'today' ? 'date' : undefined}>
-                  <span className="tl__dot" aria-hidden="true">{d.state === 'done' && <Icon name="check" size={12} stroke={3.4} />}</span>
+                <li
+                  key={d.college}
+                  className={`tl tl--${d.state}`}
+                  aria-current={d.state === 'today' ? 'date' : undefined}
+                >
+                  <span className="tl__dot" aria-hidden="true">
+                    {d.state === 'done' && <Icon name="check" size={12} stroke={3.4} />}
+                  </span>
                   <div className="tl__text">
                     <b>{d.college}</b>
                     <small>{d.when}</small>

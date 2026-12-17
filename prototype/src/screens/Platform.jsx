@@ -29,19 +29,27 @@ export default function Platform() {
       <section className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
         <span className="sheet__grabber" aria-hidden="true" />
         <div className="sheet__head">
-          <span className="sheet__avatar" style={{ background: TONES[c.tone] }} aria-hidden="true">{c.initials}</span>
+          <span className="sheet__avatar" style={{ background: TONES[c.tone] }} aria-hidden="true">
+            {c.initials}
+          </span>
           <div>
             <p className="sheet__for">For {position.title}</p>
             <h1 id="sheet-title">{c.name}</h1>
-            <p className="sheet__meta">{c.party} · {c.program}</p>
+            <p className="sheet__meta">
+              {c.party} · {c.program}
+            </p>
           </div>
-          <Link to={back} className="sheet__close" aria-label="Close"><Icon name="close" size={18} stroke={2.4} /></Link>
+          <Link to={back} className="sheet__close" aria-label="Close">
+            <Icon name="close" size={18} stroke={2.4} />
+          </Link>
         </div>
 
         {c.experience && (
           <ul className="chips" aria-label="Experience">
             {c.experience.map((e, i) => (
-              <li key={e} className={i === 0 ? 'chip chip--red' : 'chip'}>{e}</li>
+              <li key={e} className={i === 0 ? 'chip chip--red' : 'chip'}>
+                {e}
+              </li>
             ))}
           </ul>
         )}
@@ -53,7 +61,9 @@ export default function Platform() {
               {c.promises.map(([head, rest], i) => (
                 <li key={head}>
                   <span aria-hidden="true">{i + 1}</span>
-                  <p><b>{head}</b> {rest}</p>
+                  <p>
+                    <b>{head}</b> {rest}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -63,7 +73,9 @@ export default function Platform() {
         </div>
 
         <div className="sheet__actions">
-          <Link to={back} className="btn sheet__back">Back</Link>
+          <Link to={back} className="btn sheet__back">
+            Back
+          </Link>
           <button
             type="button"
             className="btn btn-primary"

@@ -41,7 +41,9 @@ export default function Review() {
                   <small>{r.position}</small>
                   <b className={r.abstained || !r.pick ? 'muted' : ''}>{r.pick ?? 'No pick yet'}</b>
                 </div>
-                <Link to={`/ballot/${i}`} className="link">Change</Link>
+                <Link to={`/ballot/${i}`} className="link">
+                  Change
+                </Link>
               </li>
             ))}
           </ul>
@@ -62,7 +64,9 @@ export default function Review() {
             </>
           ) : (
             <>
-              <button type="button" className="btn btn-primary" disabled style={{ width: '100%' }}>Hold to submit vote</button>
+              <button type="button" className="btn btn-primary" disabled style={{ width: '100%' }}>
+                Hold to submit vote
+              </button>
               <p>Pick a candidate or abstain for every position first.</p>
             </>
           )}
