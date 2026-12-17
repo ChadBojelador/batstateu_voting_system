@@ -94,14 +94,16 @@ supabase/migrations/ tables, constraints, RPCs
 All RPCs are `SECURITY DEFINER`, revoked from `PUBLIC, anon, authenticated` and granted only to `service_role`.
 
 ## Architecture decisions
+> **Postponed (Dec 2026):** database setup and hosting are on hold while the student voting UI is agreed on in the [prototype](prototype/README.md), which uses fake data only.
+
 | Decision | Choice | Status |
 |---|---|---|
 | App shape | React + Vite SPA + Express API | Proposed |
 | Server organization | Modular monolith; `voting` can be split out later | Proposed |
-| Data platform | Supabase (Postgres, Auth, Storage, Realtime) | Proposed |
+| Data platform | Supabase (Postgres, Auth, Storage, Realtime) | Proposed, **postponed** |
 | Background jobs | pg-boss worker (Postgres-backed queue) | Proposed |
 | Cache | In-process cache for the ballot payload and rate limits; Redis only if load tests need it | Proposed |
-| Hosting | Cloud-managed or university servers | **Open** |
+| Hosting | Cloud-managed or university servers. Suggested when it is picked up: Vercel for the SPA, Render for the API and worker, Supabase cloud for the database | **Open, postponed** |
 | Rule enforcement | Database constraints + RPCs are the source of truth | Decided |
 | Client data access | Only through the API; RLS on as a second layer of defense | Decided |
 | Student data | Student API is the source of truth, cached locally | Decided |
