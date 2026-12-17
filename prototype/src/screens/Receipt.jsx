@@ -18,7 +18,9 @@ export default function Receipt() {
     <PhoneFrame dark>
       <div className="receipt">
         <div className="receipt__hello">
-          <span className="receipt__tick" aria-hidden="true"><Icon name="check" size={22} stroke={2.8} /></span>
+          <span className="receipt__tick" aria-hidden="true">
+            <Icon name="check" size={22} stroke={2.8} />
+          </span>
           <div>
             <h1>You voted!</h1>
             <p>Salamat, {student.firstName}. Your ballot is in.</p>
@@ -27,7 +29,9 @@ export default function Receipt() {
 
         <article className="pass" aria-label="Vote receipt">
           <header className="pass__head">
-            <span className="pass__logo" aria-hidden="true"><Icon name="shield" size={20} stroke={2.2} /></span>
+            <span className="pass__logo" aria-hidden="true">
+              <Icon name="shield" size={20} stroke={2.2} />
+            </span>
             <div>
               <b>{election.shortTitle}</b>
               <small>{election.campus}</small>
@@ -35,10 +39,24 @@ export default function Receipt() {
             <span className="pass__status">COUNTED</span>
           </header>
           <dl className="pass__fields">
-            <div><dt>VOTER</dt><dd className="mono">{student.srCodeMasked}</dd></div>
-            <div><dt>COLLEGE</dt><dd>{student.college}</dd></div>
-            <div><dt>SUBMITTED</dt><dd>{formatWhen(ballot.submittedAt)}</dd></div>
-            <div><dt>POSITIONS</dt><dd>{positions.length} of {positions.length}</dd></div>
+            <div>
+              <dt>VOTER</dt>
+              <dd className="mono">{student.srCodeMasked}</dd>
+            </div>
+            <div>
+              <dt>COLLEGE</dt>
+              <dd>{student.college}</dd>
+            </div>
+            <div>
+              <dt>SUBMITTED</dt>
+              <dd>{formatWhen(ballot.submittedAt)}</dd>
+            </div>
+            <div>
+              <dt>POSITIONS</dt>
+              <dd>
+                {positions.length} of {positions.length}
+              </dd>
+            </div>
           </dl>
           <div className="pass__tear" aria-hidden="true" />
           <div className="pass__code">
@@ -53,7 +71,9 @@ export default function Receipt() {
             <Icon name="wallet" size={20} />
             Add to Wallet
           </button>
-          <Link to="/voted" className="btn receipt__done">Done</Link>
+          <Link to="/voted" className="btn receipt__done">
+            Done
+          </Link>
         </div>
       </div>
     </PhoneFrame>

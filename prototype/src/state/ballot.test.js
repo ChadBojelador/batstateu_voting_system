@@ -10,8 +10,7 @@ import {
   summarize,
 } from './ballot.js';
 
-const pick = (state, positionId, choice) =>
-  ballotReducer(state, { type: 'pick', positionId, choice, positions });
+const pick = (state, positionId, choice) => ballotReducer(state, { type: 'pick', positionId, choice, positions });
 
 const fillAll = (choice = ABSTAIN) =>
   positions.reduce((s, p) => pick(s, p.id, choice === 'first' ? p.candidates[0].id : choice), initialBallot());

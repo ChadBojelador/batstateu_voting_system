@@ -27,7 +27,9 @@ export default function SignIn() {
             <br />
             one tap away.
           </h1>
-          <p className="signin__lead">Sign in with your student account to see your ballot and when your college votes.</p>
+          <p className="signin__lead">
+            Sign in with your student account to see your ballot and when your college votes.
+          </p>
         </header>
 
         <form className="signin__form" onSubmit={onSubmit}>
@@ -38,13 +40,20 @@ export default function SignIn() {
           <div className="field">
             <label htmlFor="pw">Password</label>
             <div className="field__wrap">
-              <input id="pw" type={show ? 'text' : 'password'} defaultValue="password123" autoComplete="current-password" />
+              <input
+                id="pw"
+                type={show ? 'text' : 'password'}
+                defaultValue="password123"
+                autoComplete="current-password"
+              />
               <button type="button" className="field__show" onClick={() => setShow((v) => !v)} aria-pressed={show}>
                 {show ? 'Hide' : 'Show'}
               </button>
             </div>
           </div>
-          <button type="submit" className="btn btn-primary">Sign in</button>
+          <button type="submit" className="btn btn-primary">
+            Sign in
+          </button>
           <button type="submit" className="btn btn-tint">
             <Icon name="faceId" size={22} />
             Sign in with Face ID
@@ -56,7 +65,10 @@ export default function SignIn() {
             </span>
           </p>
           <p className="signin__help">
-            Trouble signing in? <Link to="/" className="link">Contact OSA</Link>
+            Trouble signing in?{' '}
+            <Link to="/" className="link">
+              Contact OSA
+            </Link>
           </p>
         </form>
       </div>

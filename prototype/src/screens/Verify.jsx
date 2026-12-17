@@ -7,9 +7,15 @@ import { useVoting } from '../state/VotingContext.jsx';
 import './Verify.css';
 
 const KEYS = [
-  ['1', ''], ['2', 'ABC'], ['3', 'DEF'],
-  ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'],
-  ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'],
+  ['1', ''],
+  ['2', 'ABC'],
+  ['3', 'DEF'],
+  ['4', 'GHI'],
+  ['5', 'JKL'],
+  ['6', 'MNO'],
+  ['7', 'PQRS'],
+  ['8', 'TUV'],
+  ['9', 'WXYZ'],
 ];
 
 export default function Verify() {
@@ -40,7 +46,9 @@ export default function Verify() {
     <PhoneFrame>
       <div className="verify">
         <div className="topbar">
-          <Link to="/home" className="icon-btn" aria-label="Back"><Icon name="back" size={22} stroke={2.2} /></Link>
+          <Link to="/home" className="icon-btn" aria-label="Back">
+            <Icon name="back" size={22} stroke={2.2} />
+          </Link>
           <span className="eyebrow">Step 1 of 3</span>
           <span style={{ width: 44 }} />
         </div>
@@ -55,14 +63,24 @@ export default function Verify() {
 
           <div className="otp" role="group" aria-label={`6-digit code, ${code.length} of 6 entered`}>
             {Array.from({ length: 6 }, (_, i) => (
-              <span key={i} className={`otp__box ${i === code.length ? 'otp__box--next' : ''} ${error ? 'otp__box--bad' : ''}`}>
+              <span
+                key={i}
+                className={`otp__box ${i === code.length ? 'otp__box--next' : ''} ${error ? 'otp__box--bad' : ''}`}
+              >
                 {code[i] || ''}
               </span>
             ))}
           </div>
-          {error && <p className="verify__error" role="alert">{error}</p>}
+          {error && (
+            <p className="verify__error" role="alert">
+              {error}
+            </p>
+          )}
           <p className="verify__resend">
-            Didn’t get it? <button type="button" className="link plain">Resend in 0:42</button>
+            Didn’t get it?{' '}
+            <button type="button" className="link plain">
+              Resend in 0:42
+            </button>
           </p>
           <button type="button" className="btn btn-primary" disabled={code.length < 6} onClick={submit}>
             Continue to ballot
@@ -70,7 +88,14 @@ export default function Verify() {
         </div>
 
         <div className="keyboard">
-          <button type="button" className="keyboard__suggest" onClick={() => { setError(''); setCode(DEMO_OTP); }}>
+          <button
+            type="button"
+            className="keyboard__suggest"
+            onClick={() => {
+              setError('');
+              setCode(DEMO_OTP);
+            }}
+          >
             <small>From Mail</small>
             <span className="mono">{DEMO_OTP}</span>
           </button>
@@ -82,8 +107,12 @@ export default function Verify() {
               </button>
             ))}
             <span />
-            <button type="button" className="key" onClick={() => type('0')}><span>0</span></button>
-            <button type="button" className="key key--plain" onClick={erase} aria-label="Delete">⌫</button>
+            <button type="button" className="key" onClick={() => type('0')}>
+              <span>0</span>
+            </button>
+            <button type="button" className="key key--plain" onClick={erase} aria-label="Delete">
+              ⌫
+            </button>
           </div>
         </div>
       </div>

@@ -16,7 +16,14 @@ export default function QrCode({ value, size = 132, label }) {
   }, [value]);
 
   return (
-    <svg role="img" aria-label={label} width={size} height={size} viewBox={`-2 -2 ${count + 4} ${count + 4}`} shapeRendering="crispEdges">
+    <svg
+      role="img"
+      aria-label={label}
+      width={size}
+      height={size}
+      viewBox={`-2 -2 ${count + 4} ${count + 4}`}
+      shapeRendering="crispEdges"
+    >
       <path d={path} fill="currentColor" />
     </svg>
   );
