@@ -39,10 +39,14 @@ export default function Home() {
     <PhoneFrame>
       <main className="home">
         <div className="home__hello">
-          <span className="avatar" aria-hidden="true">{student.initials}</span>
+          <span className="avatar" aria-hidden="true">
+            {student.initials}
+          </span>
           <div className="home__name">
             <p className="eyebrow">Magandang umaga,</p>
-            <h1>{student.firstName} {student.lastName}</h1>
+            <h1>
+              {student.firstName} {student.lastName}
+            </h1>
           </div>
           <Link to="/home" className="icon-btn home__bell" aria-label="Notifications, 2 new">
             <Icon name="bell" size={22} />
@@ -51,7 +55,9 @@ export default function Home() {
         </div>
 
         <aside className="tip">
-          <span className="tip__icon"><Icon name="bulb" size={18} /></span>
+          <span className="tip__icon">
+            <Icon name="bulb" size={18} />
+          </span>
           <p>
             <b>Tip:</b> voting takes about 3 minutes. Keep your email open for the 6-digit code.
           </p>
@@ -65,18 +71,26 @@ export default function Home() {
           </span>
           <div>
             <h2 id="hero-title">{election.title}</h2>
-            <p>{voted ? 'Thanks for voting. Results come out Dec 19.' : `Your slot closes at ${election.slotCloses}.`}</p>
+            <p>
+              {voted ? 'Thanks for voting. Results come out Dec 19.' : `Your slot closes at ${election.slotCloses}.`}
+            </p>
           </div>
           <div className="hero__row">
             {voted ? (
-              <Link to="/receipt" className="hero__cta">View receipt <Icon name="next" size={18} stroke={2.4} /></Link>
+              <Link to="/receipt" className="hero__cta">
+                View receipt <Icon name="next" size={18} stroke={2.4} />
+              </Link>
             ) : (
               <>
                 <div>
                   <p className="hero__label">Time left</p>
-                  <p className="hero__time mono" role="timer">{timeLeft}</p>
+                  <p className="hero__time mono" role="timer">
+                    {timeLeft}
+                  </p>
                 </div>
-                <Link to="/verify" className="hero__cta">Vote now <Icon name="next" size={18} stroke={2.4} /></Link>
+                <Link to="/verify" className="hero__cta">
+                  Vote now <Icon name="next" size={18} stroke={2.4} />
+                </Link>
               </>
             )}
           </div>
@@ -85,7 +99,9 @@ export default function Home() {
         <nav className="shortcuts" aria-label="Shortcuts">
           {SHORTCUTS.map((s) => (
             <Link key={s.label} to={s.to} className="shortcut">
-              <span><Icon name={s.icon} size={26} /></span>
+              <span>
+                <Icon name={s.icon} size={26} />
+              </span>
               {s.label}
             </Link>
           ))}
@@ -98,24 +114,35 @@ export default function Home() {
             <div className="bar" role="img" aria-label={`${pct} percent have voted`}>
               <span style={{ width: `${pct}%` }} />
             </div>
-            <p className="stat__small">{n.toLocaleString()} of {eligible.toLocaleString()} voted</p>
+            <p className="stat__small">
+              {n.toLocaleString()} of {eligible.toLocaleString()} voted
+            </p>
           </div>
           <div className="card stat">
             <p className="eyebrow">On your ballot</p>
-            <p className="stat__big">{positions.length} <small>positions</small></p>
-            <p className="stat__small">President to {student.college} Governor · {candidateCount} candidates</p>
+            <p className="stat__big">
+              {positions.length} <small>positions</small>
+            </p>
+            <p className="stat__small">
+              President to {student.college} Governor · {candidateCount} candidates
+            </p>
           </div>
         </div>
 
         <section className="upcoming" aria-labelledby="up-title">
           <div className="upcoming__head">
             <h2 id="up-title">Upcoming</h2>
-            <Link to="/not-open" className="link">See all</Link>
+            <Link to="/not-open" className="link">
+              See all
+            </Link>
           </div>
           <ul className="card upcoming__list">
             {upcoming.map((u) => (
               <li key={u.title}>
-                <span className="date"><small>{u.month}</small>{u.day}</span>
+                <span className="date">
+                  <small>{u.month}</small>
+                  {u.day}
+                </span>
                 <span>
                   <b>{u.title}</b>
                   <small>{u.detail}</small>

@@ -21,7 +21,9 @@ export default function Results() {
       <main className="results">
         <div>
           <h1 className="results__title">Results</h1>
-          <p className="sub">{election.shortTitle} · {results.updated}</p>
+          <p className="sub">
+            {election.shortTitle} · {results.updated}
+          </p>
         </div>
 
         <div className="segmented" role="tablist" aria-label="Results view">
@@ -29,7 +31,14 @@ export default function Results() {
             ['winners', 'Winners'],
             ['turnout', 'Turnout'],
           ].map(([id, label]) => (
-            <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              className={tab === id ? 'on' : ''}
+              onClick={() => setTab(id)}
+            >
               {label}
             </button>
           ))}
