@@ -39,7 +39,7 @@ flowchart LR
 | 1 | Student API contract: endpoints, fields (including expected graduation), authentication, rate limits. **Doesn't block development:** build against the fake in [student-api-interface.md](specs/student-api-interface.md) | Systems 1, 5, 6 |
 | 2 | Base routes for each letter type and org level; the budget threshold ₱X; the definition of off-campus | System 4 |
 | 3 | Default rules for each position (minimum year level and others) | System 5 |
-| 4 | Confirm the proposed architecture and the hosting choice (cloud or university servers) | [architecture.md](architecture.md) |
+| 4 | Confirm the proposed architecture and the hosting choice (cloud or university servers). **Postponed** until the [voting UI prototype](prototype/README.md) is agreed | [architecture.md](architecture.md) |
 | 5 | Org extras: fees ledger, accomplishment reports | System 2 |
 | 6 | Whether events with fees need a liquidation report | System 3 |
 | 7 | Deadlines: N days for protests and for post-event reports | Systems 3, 5 |
