@@ -1,0 +1,113 @@
+.signin {
+  position: absolute;
+  inset: 0;
+  background: var(--red-800);
+  display: flex;
+  flex-direction: column;
+}
+.signin__top {
+  padding: 72px 28px 52px;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.signin__logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--red-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.signin__eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.signin__title {
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.signin__lead {
+  font-size: 15px;
+  line-height: 21px;
+  max-width: 300px;
+}
+.signin__form {
+  flex: 1;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 32px 32px 0 0;
+  margin-top: -28px;
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.field input {
+  width: 100%;
+  height: 52px;
+  border-radius: var(--r-sm);
+  border: 1px solid #e3dadb;
+  background: var(--field);
+  padding: 0 16px;
+  font-size: 17px;
+}
+.field__wrap {
+  position: relative;
+}
+.field__wrap input {
+  padding-right: 72px;
+}
+.field__show {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--red-700);
+}
+.signin__note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--field);
+  border-radius: 16px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-3);
+}
+.signin__note svg {
+  flex: none;
+  color: var(--muted);
+}
+.signin__note b {
+  color: var(--ink);
+}
+.signin__help {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
