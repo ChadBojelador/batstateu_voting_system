@@ -14,6 +14,7 @@ Start with **[docs/README.md](docs/README.md)**. It covers the 6 systems, how th
 | [docs/scale-and-security.md](docs/scale-and-security.md) | 30k-user load plan, security checklist |
 | [docs/dashboards.md](docs/dashboards.md) | What each role sees |
 | [docs/roadmap.md](docs/roadmap.md) | Build phases, verification, open decisions |
+| [docs/tasks.md](docs/tasks.md) | Build board: claimable tasks for parallel worktrees (Phase 0 and 1) |
 | [docs/specs/](docs/specs/database-schema.md) | Database schema, API, permissions, error codes, Student API interface |
 | [docs/development.md](docs/development.md) | Local setup, env vars, seed data, CI, code style |
 | [docs/data-retention.md](docs/data-retention.md) | Retention schedule and privacy (RA 10173) |
